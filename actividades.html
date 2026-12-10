@@ -1,212 +1,553 @@
-/* --- Paleta de Colores Súper Alegre y Colorida para Niños --- */
-:root {
-    --bg-color: #FFF9E6; /* Fondo amarillo muy suave, cálido */
-    --card-vista: #E3F2FD;
-    --card-oido: #EDE7F6;
-    --card-olfato: #E8F5E9;
-    --card-gusto: #FFF3E0;
-    --card-tacto: #FCE4EC;
-    --text-main: #2D3748;
-    --text-muted: #4A5568;
-}
 
-/* Selector universal corregido */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades - Los 5 Sentidos</title>
+    <link rel="stylesheet" href="styles.css">
 
-/* Estructura para el manejo correcto del espacio y el footer */
-html {
-    height: 100%;
-}
+    <style>
+        /* Banner */
+        .activities-hero {
+            background: linear-gradient(135deg, #35A7FF, #06D6A0, #FFD166);
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            border-radius: 0 0 40px 40px;
+        }
 
-body {
-    font-family: 'Comic Sans MS', 'Bubblegum Sans', 'Quicksand', 'Segoe UI', sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column; /* Organiza todo en columna de arriba hacia abajo */
-}
+        .activities-hero h2 {
+            font-size: 2.7rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 3px rgba(0,0,0,.15);
+        }
 
-/* Hacemos que el contenido principal ocupe el espacio necesario */
-main {
-    flex: 1; 
-}
+        .activities-hero p {
+            font-size: 1.2rem;
+        }
 
-.container {
-    width: 92%;
-    max-width: 1100px;
-    margin: 0 auto;
-}
+        /* Actividades */
+        .activities-section {
+            padding: 4rem 0;
+            text-align: center;
+        }
 
-/* --- Cabecera Divertida --- */
-.site-header {
-    background: #FFFFFF;
-    border-bottom: 4px dashed #FFD166;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
+        .activities-section h3 {
+            font-size: 2.2rem;
+            color: #118AB2;
+            margin-bottom: 1rem;
+        }
 
-.site-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 0;
-}
+        .activities-intro {
+            margin-bottom: 2.5rem;
+            color: #4A5568;
+        }
 
-.logo {
-    font-size: 1.6rem;
-    font-weight: bold;
-    color: #FF5964;
-    text-shadow: 2px 2px 0px #FFE066;
-}
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
 
-.navigation a {
-    text-decoration: none;
-    color: var(--text-muted);
-    margin-left: 1.5rem;
-    font-weight: bold;
-    font-size: 1.1rem;
-    background: #F0F4F8;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    transition: all 0.3s ease;
-}
+        .activity-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem 1.5rem;
+            border: 4px solid #E2E8F0;
+            box-shadow: 0 8px 15px rgba(0,0,0,.05);
+            transition: .3s;
+        }
 
-.navigation a:hover, .navigation a.active {
-    background: #35A7FF;
-    color: white;
-    transform: scale(1.05);
-}
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0,0,0,.12);
+        }
 
-/* --- Sección Hero (Banner) --- */
-.hero {
-    background: linear-gradient(135deg, #FF5964, #FFD166, #35A7FF);
-    color: white;
-    text-align: center;
-    padding: 5rem 1rem;
-    border-bottom-left-radius: 40px;
-    border-bottom-right-radius: 40px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-}
+        .activity-card.vista {
+            background: #E3F2FD;
+            border-color: #90CAF9;
+        }
 
-.hero-content {
-    max-width: 700px;
-    margin: 0 auto;
-}
+        .activity-card.oido {
+            background: #EDE7F6;
+            border-color: #B39DDB;
+        }
 
-.hero h2 {
-    font-size: 2.8rem;
-    margin-bottom: 1rem;
-    text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
-}
+        .activity-card.olfato {
+            background: #E8F5E9;
+            border-color: #A5D6A7;
+        }
 
-.hero p {
-    font-size: 1.3rem;
-    margin-bottom: 2rem;
-    font-weight: 500;
-}
+        .activity-card.gusto {
+            background: #FFF3E0;
+            border-color: #FFE082;
+        }
 
-.btn {
-    display: inline-block;
-    background: #06D6A0;
-    color: white;
-    padding: 1rem 2.5rem;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.2rem;
-    box-shadow: 0 6px 0px #04926C;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
+        .activity-card.tacto {
+            background: #FCE4EC;
+            border-color: #F48FB1;
+        }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 0px #04926C;
-}
+        .activity-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
 
-.btn:active {
-    transform: translateY(4px);
-    box-shadow: 0 2px 0px #04926C;
-}
+        .activity-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: .7rem;
+            color: #2D3748;
+        }
 
-/* --- Tarjetas de los Sentidos (¡Súper divertidas y coloridas!) --- */
-.summary-section {
-    padding: 4rem 0;
-    text-align: center;
-}
+        .activity-card p {
+            color: #4A5568;
+            margin-bottom: 1rem;
+        }
 
-.summary-section h3 {
-    font-size: 2.3rem;
-    margin-bottom: 2.5rem;
-    color: #118AB2;
-}
+        .question {
+            font-weight: bold;
+            margin: 1rem 0;
+            color: #2D3748;
+        }
 
-.cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 2rem;
-}
+        .game-button {
+            display: block;
+            width: 100%;
+            padding: .8rem;
+            margin: .6rem 0;
+            border: 2px solid white;
+            border-radius: 15px;
+            background: white;
+            color: #2D3748;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
 
-.sense-card {
-    background: white;
-    padding: 2.5rem 1rem;
-    border-radius: 25px;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
-    border: 4px solid #E2E8F0;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.4), box-shadow 0.4s ease;
-    cursor: default;
-}
+        .game-button:hover:not(:disabled) {
+            background: #35A7FF;
+            color: white;
+            transform: scale(1.03);
+        }
 
-/* Colores personalizados pasteles/alegres por tarjeta */
-.sense-card.vista { background-color: var(--card-vista); border-color: #90CAF9; }
-.sense-card.oido { background-color: var(--card-oido); border-color: #B39DDB; }
-.sense-card.olfato { background-color: var(--card-olfato); border-color: #A5D6A7; }
-.sense-card.gusto { background-color: var(--card-gusto); border-color: #FFE082; }
-.sense-card.tacto { background-color: var(--card-tacto); border-color: #F48FB1; }
+        .game-button:disabled {
+            cursor: default;
+            opacity: .75;
+        }
 
-/* Efecto divertido de brinco más acentuado al pasar el mouse */
-.sense-card:hover {
-    transform: translateY(-16px) rotate(3deg);
-    box-shadow: 0 20px 30px rgba(0,0,0,0.15);
-}
+        .sound-button {
+            background: #118AB2;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: .8rem 1.5rem;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
 
-/* --- IMÁGENES GRANDES Y CON MOVIMIENTO --- */
-.sense-card .sense-img {
-    width: 115px;  
-    height: 115px; 
-    object-fit: contain;
-    margin: 0 auto 1.2rem auto;
-    display: block;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.4);
-}
+        .sound-button:hover {
+            background: #073B4C;
+        }
 
-.sense-card:hover .sense-img {
-    transform: scale(1.25) rotate(-8deg); 
-}
+        .feedback {
+            font-weight: bold;
+            margin-top: 1rem;
+            min-height: 30px;
+        }
 
-.sense-card h4 {
-    font-size: 1.4rem;
-    margin-bottom: 0.5rem;
-    color: #2D3748;
-}
+        .correct {
+            color: #07845D;
+        }
 
-.sense-card p {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-}
+        .incorrect {
+            color: #D62839;
+        }
 
-/* --- Pie de página --- */
-.site-footer {
-    text-align: center;
-    padding: 2.5rem;
-    background: #118AB2;
-    color: white;
-    font-size: 1rem;
-    border-top: 4px dashed #073B4C;
-}
+        .reset-button {
+            background: #FF5964;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        .reset-button:hover {
+            background: #E63946;
+            transform: scale(1.05);
+        }
+
+        .score {
+            font-size: 1.4rem;
+            color: #118AB2;
+            font-weight: bold;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .site-header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .navigation {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: .5rem;
+            }
+
+            .navigation a {
+                margin: 0;
+                font-size: .95rem;
+            }
+
+            .activities-hero h2 {
+                font-size: 2rem;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">Los 5 Sentidos</h1>
+
+            <nav class="navigation">
+                <a href="index.html">Inicio</a>
+                <a href="conoce.html">Conoce</a>
+                <a href="actividades.html" class="active">Actividades</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- BANNER -->
+        <section class="activities-hero">
+            <h2>🎮 ¡Hora de jugar y aprender!</h2>
+            <p>
+                Pon a prueba tus cinco sentidos con estos divertidos retos.
+                ¡Demuestra cuánto sabes!
+            </p>
+        </section>
+
+        <!-- ACTIVIDADES -->
+        <section class="container activities-section">
+
+            <h3>🌟 Nuestros retos sensoriales</h3>
+
+            <p class="activities-intro">
+                Selecciona la respuesta correcta en cada actividad.
+                ¡Diviértete aprendiendo!
+            </p>
+
+            <div class="activities-grid">
+
+                <!-- VISTA -->
+                <article class="activity-card vista">
+                    <div class="activity-icon">👀</div>
+                    <h4>Reto de la vista</h4>
+                    <p>Observa los siguientes emojis y encuentra el diferente.</p>
+
+                    <div style="font-size:2rem; margin:1rem;">
+                        🍎 🍎 🍌 🍎
+                    </div>
+
+                    <div class="question">
+                        ¿Cuál es diferente?
+                    </div>
+
+                    <button class="game-button" data-answer="wrong">
+                        🍎 Manzana
+                    </button>
+
+                    <button class="game-button" data-answer="correct">
+                        🍌 Plátano
+                    </button>
+
+                    <button class="game-button" data-answer="wrong">
+                        🍎 Manzana
+                    </button>
+
+                    <div class="feedback"></div>
+                </article>
+
+                <!-- OIDO -->
+                <article class="activity-card oido">
+                    <div class="activity-icon">👂</div>
+                    <h4>Reto del oído</h4>
+                    <p>Escucha el sonido y descubre si es agudo o grave.</p>
+
+                    <button class="sound-button" onclick="playSound(this)">
+                        🔊 Escuchar sonido
+                    </button>
+
+                    <div class="question">
+                        ¿Cómo es el sonido que escuchaste?
+                    </div>
+
+                    <button class="game-button" data-answer="correct">
+                        🔔 Agudo
+                    </button>
+
+                    <button class="game-button" data-answer="wrong">
+                        🥁 Grave
+                    </button>
+
+                    <div class="feedback"></div>
+                </article>
+
+                <!-- OLFATO -->
+                <article class="activity-card olfato">
+                    <div class="activity-icon">👃</div>
+                    <h4>Reto del olfato</h4>
+                    <p>Imagina que estás oliendo una flor recién cortada.</p>
+
+                    <div style="font-size:2rem; margin:1rem;">
+                        🌹 🌷 🌻
+                    </div>
+
+                    <div class="question">
+                        ¿Qué sentido utilizas para percibir su aroma?
+                    </div>
+
+                    <button class="game-button" data-answer="wrong">
+                        👂 El oído
+                    </button>
+
+                    <button class="game-button" data-answer="correct">
+                        👃 El olfato
+                    </button>
+
+                    <button class="game-button" data-answer="wrong">
+                        👀 La vista
+                    </button>
+
+                    <div class="feedback"></div>
+                </article>
+
+                <!-- GUSTO -->
+                <article class="activity-card gusto">
+                    <div class="activity-icon">👅</div>
+                    <h4>Reto del gusto</h4>
+                    <p>Piensa en el sabor de un limón fresco.</p>
+
+                    <div style="font-size:2rem; margin:1rem;">
+                        🍋 🍋 🍋
+                    </div>
+
+                    <div class="question">
+                        ¿Qué sabor caracteriza al limón?
+                    </div>
+
+                    <button class="game-button" data-answer="wrong">
+                        🍯 Dulce
+                    </button>
+
+                    <button class="game-button" data-answer="correct">
+                        🍋 Ácido
+                    </button>
+
+                    <button class="game-button" data-answer="wrong">
+                        🧂 Salado
+                    </button>
+
+                    <div class="feedback"></div>
+                </article>
+
+                <!-- TACTO -->
+                <article class="activity-card tacto">
+                    <div class="activity-icon">✋</div>
+                    <h4>Reto del tacto</h4>
+                    <p>Imagina que tocas un cubo de hielo.</p>
+
+                    <div style="font-size:2rem; margin:1rem;">
+                        🧊 ❄️ 🧊
+                    </div>
+
+                    <div class="question">
+                        ¿Qué sensación percibe tu piel?
+                    </div>
+
+                    <button class="game-button" data-answer="wrong">
+                        🔥 Calor
+                    </button>
+
+                    <button class="game-button" data-answer="correct">
+                        🥶 Frío
+                    </button>
+
+                    <button class="game-button" data-answer="wrong">
+                        ☀️ Caliente
+                    </button>
+
+                    <div class="feedback"></div>
+                </article>
+
+            </div>
+
+            <!-- PUNTUACIÓN -->
+            <div class="score">
+                ⭐ Puntuación: <span id="score">0</span> / 5
+            </div>
+
+            <p id="final-message" style="margin-top:1rem; font-weight:bold;"></p>
+
+            <button class="reset-button" onclick="resetGames()">
+                🔄 Volver a jugar
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="site-footer">
+        <p>
+            &copy; 2026 Los Cinco Sentidos.
+            Un viaje fascinante por el cuerpo humano.
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let score = 0;
+        let completed = 0;
+
+        // Comprobar respuestas
+        document.querySelectorAll(".activity-card").forEach(card => {
+
+            const buttons = card.querySelectorAll(".game-button");
+            const feedback = card.querySelector(".feedback");
+
+            buttons.forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    if (card.dataset.completed) return;
+
+                    card.dataset.completed = "true";
+                    completed++;
+
+                    if (button.dataset.answer === "correct") {
+
+                        score++;
+
+                        feedback.textContent = "🎉 ¡Excelente! Respuesta correcta.";
+                        feedback.className = "feedback correct";
+
+                    } else {
+
+                        const correctButton = card.querySelector(
+                            '[data-answer="correct"]'
+                        );
+
+                        feedback.textContent =
+                            "💡 ¡Buen intento! La respuesta correcta es: " +
+                            correctButton.textContent.trim();
+
+                        feedback.className = "feedback incorrect";
+                    }
+
+                    buttons.forEach(btn => btn.disabled = true);
+
+                    document.getElementById("score").textContent = score;
+
+                    if (completed === 5) {
+                        const message = document.getElementById("final-message");
+
+                        if (score === 5) {
+                            message.textContent =
+                                "🏆 ¡PERFECTO! ¡Eres un experto en los cinco sentidos!";
+                        } else if (score >= 3) {
+                            message.textContent =
+                                "🌟 ¡Muy bien! Sigue aprendiendo y practicando.";
+                        } else {
+                            message.textContent =
+                                "💪 ¡Buen intento! Vuelve a jugar para aprender más.";
+                        }
+                    }
+
+                });
+
+            });
+
+        });
+
+        // Generar sonido agudo
+        function playSound(button) {
+
+            const AudioContext =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContext) {
+                alert("Tu navegador no permite reproducir este sonido.");
+                return;
+            }
+
+            const audio = new AudioContext();
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = 880;
+
+            gain.gain.setValueAtTime(0.2, audio.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audio.currentTime + 0.8
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+
+            oscillator.start();
+            oscillator.stop(audio.currentTime + 0.8);
+
+            oscillator.onended = () => audio.close();
+        }
+
+        // Reiniciar actividades
+        function resetGames() {
+
+            score = 0;
+            completed = 0;
+
+            document.getElementById("score").textContent = "0";
+            document.getElementById("final-message").textContent = "";
+
+            document.querySelectorAll(".activity-card").forEach(card => {
+
+                delete card.dataset.completed;
+
+                card.querySelectorAll(".game-button").forEach(button => {
+                    button.disabled = false;
+                });
+
+                const feedback = card.querySelector(".feedback");
+
+                feedback.textContent = "";
+                feedback.className = "feedback";
+
+            });
+
+        }
+    </script>
+
+</body>
+</html>
