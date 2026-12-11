@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre y aprende sobre los cinco sentidos con explicaciones y actividades interactivas.">
+  <meta name="theme-color" content="#fff9e6">
+  <title>Actividades Interactivas | Los Cinco Sentidos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <h1 class="logo">Los 5 Sentidos</h1>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html" >Inicio</a>
+      <a href="conoce.html" >Conoce</a>
+      <a href="actividades.html" class="active" aria-current="page">Actividades</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="activities-hero">
+    <h2>🎮 ¡Hora de jugar y aprender!</h2>
+    <p>Pon a prueba tus cinco sentidos con estos retos. Observa, escucha, imagina y elige la respuesta correcta.</p>
+  </section>
+  <section class="container activities-section">
+    <h2 class="section-heading">🌟 Tu aventura sensorial</h2>
+    <p class="section-intro">Completa un reto de cada sentido. ¡Puedes volver a jugar para descubrir nuevas preguntas!</p>
+    <section class="quiz-panel" aria-label="Progreso de la actividad">
+      <div class="quiz-topline"><span id="progress-label">0 de 5 retos completados</span><span id="progress-percent">0%</span></div>
+      <div class="progress-track" id="progress-bar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+    <div class="sense-filters" role="group" aria-label="Filtrar actividades">
+      <button class="sense-filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+      <button class="sense-filter" type="button" data-filter="vista" aria-pressed="false">👀 Vista</button>
+      <button class="sense-filter" type="button" data-filter="oido" aria-pressed="false">👂 Oído</button>
+      <button class="sense-filter" type="button" data-filter="olfato" aria-pressed="false">👃 Olfato</button>
+      <button class="sense-filter" type="button" data-filter="gusto" aria-pressed="false">👅 Gusto</button>
+      <button class="sense-filter" type="button" data-filter="tacto" aria-pressed="false">✋ Tacto</button>
+    </div>
+    <div class="activities-grid" id="activities-grid" aria-live="polite"></div>
+    <section class="scoreboard" aria-label="Resultados">
+      <div class="score-item"><strong id="score">0</strong><span>Aciertos</span></div>
+      <div class="score-item"><strong id="completed">0/5</strong><span>Retos completados</span></div>
+      <div class="score-item"><strong id="accuracy">0%</strong><span>Precisión</span></div>
+    </section>
+    <div class="activity-actions">
+      <button class="reset-button" id="restart-button" type="button">↻ Jugar de nuevo</button>
+      <button class="secondary-button" id="show-all-button" type="button">Mostrar todos</button>
+    </div>
+    <p class="final-message" id="final-message" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<footer class="site-footer"><p>&copy; 2026 Los Cinco Sentidos. Un viaje fascinante por el cuerpo humano.</p></footer>
+<script src="actividades.js" defer></script>
+</body>
+</html>
